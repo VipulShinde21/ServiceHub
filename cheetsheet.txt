@@ -1,0 +1,23 @@
+1.Serializer:
+
+    A Serializer is a component that converts complex Python objects into JSON-compatible data and validates incoming data before it is saved.
+
+    before using serializer :
+
+    def service_requests(request):
+        queryset = ServiceRequest.objects.all()
+        data = list(queryset.values())
+        return JsonResponse(data, safe=False)
+
+    have to manually convert dictionary into json format using JsonResponse
+
+    after using serializers:
+
+    queryset = ServiceRequest.objects.all()
+    serializer = ServiceRequestSerializer(queryset, many=True)
+    return Response(serializer.data)
+
+    The serializer handles converting your model instances into JSON-compatible data.
+
+    For incoming data, it can also validate the request before saving it.
+
